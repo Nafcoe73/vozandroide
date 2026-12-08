@@ -23,19 +23,21 @@ jobs:
 
     steps:
       - name: Obter código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Instalar Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Preparar Android SDK
-        uses: android-actions/setup-android@v3
+      # O Android SDK já vem instalado no ubuntu-latest (ANDROID_HOME);
+      # o Gradle descarrega sozinho a plataforma/build-tools que faltarem.
+      - name: Verificar Android SDK
+        run: echo "ANDROID_HOME=$ANDROID_HOME" && ls "$ANDROID_HOME"
 
       - name: Preparar Gradle (com cache)
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v5
 
       - name: Dar permissão ao gradlew
         run: chmod +x gradlew
@@ -50,7 +52,7 @@ jobs:
           ls -lh saida
 
       - name: Guardar APK como artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: VozAutomacao-apk
           path: saida/*.apk
